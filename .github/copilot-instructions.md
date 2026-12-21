@@ -17,5 +17,5 @@ Project context Copilot should apply to every session in this repository.
 ## Persistence and hydration rules
 
 - Persist bookmarks as JSON in `localStorage` under the `mona-bookmarks` key.
-- Access `localStorage` and other browser-only APIs only in an Astro client-side `<script>` or behind a `client:load` boundary; never access them in component frontmatter or during the static build.
+- Use Astro's `client:load` directive for hydrated browser code; standalone browser scripts belong in Astro `<script>` blocks. Never access browser APIs in component frontmatter or during the static build.
 - Treat stored data as untrusted: validate and normalize loaded records before rendering them.
